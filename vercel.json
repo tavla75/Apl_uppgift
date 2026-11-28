@@ -2,7 +2,15 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
     "frontend": {
-      "root": "angular/"
+      "root": "angular/",
+      "buildCommand": "npm run build",
+      "outputDirectory": "dist/angular/browser",
+      "rewrites": [
+        {
+          "source": "/(.*)",
+          "destination": "/index.html"
+        }
+      ]
     },
     "api": {
       "root": "ConsoleApp1/",
