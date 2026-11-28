@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: citatboken-api
+    runtime: docker
+    plan: free
+    rootDir: ConsoleApp1
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: Jwt__Key
+        generateValue: true
+      - key: Cors__AllowedOrigins__0
+        value: https://apl-uppgift.vercel.app
